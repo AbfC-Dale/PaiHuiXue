@@ -1,0 +1,1002 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f7f3eb">
+<title>拍回学 · Dale</title>
+<style>
+:root{color-scheme:light;--bg:#f7f4ed;--paper:#fffdf8;--ink:#282720;--muted:#665f53;--line:#e4dbcd;--accent:#8b4935;--accent-ink:#fffaf2;--soft:#f2dfd2;--green:#46634d;--rail:#f1ece2;--shadow:0 8px 28px #5e41240a;--serif:"Noto Serif CJK SC","Songti SC",SimSun,Georgia,serif;--sans:system-ui,"Microsoft YaHei",sans-serif}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#211f1b;--paper:#2e2a24;--ink:#f3ebdf;--muted:#c8c0b3;--line:#514a40;--accent:#e6a78f;--accent-ink:#27231e;--soft:#4a3329;--green:#a7c4a5;--rail:#292620;--shadow:none}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 var(--sans)}button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}button:disabled{cursor:default;opacity:.55}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outline-offset:3px}button{border:0;background:none}svg{width:20px;height:20px;vertical-align:middle;flex:none}h1,h2,h3,p{margin:0}h1,h2,h3{line-height:1.25}h1,h2{font-family:var(--serif)}h1{font-size:clamp(29px,4vw,43px);font-weight:700}h2{font-size:24px}h3{font-size:16px}small,.muted{color:var(--muted)}small{font-size:13px}.shell{min-height:100dvh;display:grid;grid-template-columns:224px minmax(0,1fr)}aside{position:sticky;top:0;height:100dvh;background:var(--rail);border-right:1px solid var(--line);padding:32px 19px 20px;display:flex;flex-direction:column} .brand{display:flex;align-items:center;gap:12px;padding:0 9px;margin-bottom:41px;text-align:left}.brand strong{display:block;font-family:var(--serif);font-size:23px;line-height:1.15}.brand small{font-family:Georgia,serif;letter-spacing:.15em}.mark{width:43px;height:43px;border-radius:13px;background:#a35740;display:grid;place-items:center;color:#fff4e4;box-shadow:inset 0 0 0 1px #fff3}.mark svg{width:29px;height:29px}nav{display:grid;gap:7px}.nav{min-height:48px;border-radius:11px;padding:0 13px;display:flex;align-items:center;gap:12px;text-align:left;color:var(--muted);font-weight:600}.nav:hover,.ghost:hover{background:var(--soft)}.nav[aria-current=page]{background:var(--soft);color:var(--accent)}.aside-end{margin-top:auto;border-top:1px solid var(--line);padding-top:12px}.aside-end .nav{width:100%}main{width:min(100%,1340px);margin:0 auto;padding:28px clamp(22px,4vw,58px) 40px;align-self:start}.top,.between,.row,.actions{display:flex;align-items:center;gap:10px}.top,.between{justify-content:space-between}.top{margin-bottom:25px}.crumb{color:var(--muted);font-size:14px}.status{display:inline-flex;align-items:center;gap:7px;color:var(--green);font-size:13px}.status:before{content:"";width:7px;height:7px;background:currentColor;border-radius:50%}.pagehead{display:flex;align-items:end;justify-content:space-between;gap:16px;margin-bottom:22px}.pagehead p{margin-top:7px;color:var(--muted)}.btn,.ghost,.chip,.iconbtn{border-radius:10px;min-height:42px;display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:0 13px;font-weight:650}.btn{background:var(--accent);color:var(--accent-ink);border:1px solid var(--accent)}.btn:hover{filter:brightness(.91)}.ghost,.iconbtn{border:1px solid var(--line);background:var(--paper)}.iconbtn{padding:0 10px}.link{min-height:38px;color:var(--accent);font-weight:650;padding:0 5px}.chip{min-height:38px;border:1px solid var(--line);color:var(--muted);white-space:nowrap}.chip[aria-pressed=true]{background:var(--soft);border-color:transparent;color:var(--accent)}.actions{flex-wrap:wrap}.hero{position:relative;overflow:hidden;isolation:isolate;background:linear-gradient(110deg,var(--soft),var(--paper));border:1px solid var(--line);border-radius:19px;padding:29px 30px 30px;margin-bottom:19px;min-height:172px}.hero .eyebrow{color:var(--accent);font-size:13px;font-weight:700;letter-spacing:.1em;margin-bottom:7px}.hero p:last-child{margin-top:9px;color:var(--muted)}.drawing{position:absolute;right:8%;top:5%;width:200px;height:150px;color:var(--accent);opacity:.6;z-index:-1;transform:rotate(-10deg)}.grid{display:grid;grid-template-columns:minmax(0,1.95fr) minmax(245px,1fr);gap:18px;align-items:start}.stack{display:grid;gap:18px;min-width:0}.panel{background:var(--paper);border:1px solid var(--line);border-radius:17px;padding:20px;box-shadow:var(--shadow);min-width:0}.panel-head{margin-bottom:14px}.panel-head h2{display:flex;align-items:center;gap:8px}.panel-head h2 svg{color:var(--accent)}.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin:0 0 12px}.day{display:grid;place-items:center;border-radius:9px;min-height:59px;color:var(--muted);padding:2px;border:1px solid transparent}.day:hover,.month-day:hover{border-color:var(--line)}.day strong{font-size:17px}.day[aria-pressed=true],.month-day[aria-pressed=true]{background:var(--accent);color:var(--accent-ink)}.day[aria-pressed=true] small{color:inherit}.item{display:flex;align-items:center;gap:12px;border-top:1px solid var(--line);padding:11px 0;min-width:0}.item:last-child{padding-bottom:3px}.grow{flex:1;min-width:0;overflow-wrap:anywhere}.item h3{margin-bottom:4px}.time{font-variant-numeric:tabular-nums;font-weight:700;min-width:48px}.stripe{width:4px;min-height:38px;border-radius:4px;background:var(--course,var(--accent));align-self:stretch}.taskcheck{width:37px;height:40px;display:grid;place-items:center}.checkmark{width:20px;height:20px;border-radius:7px;border:1px solid var(--muted);display:grid;place-items:center}.checkmark.checked{background:var(--green);color:var(--paper);border-color:var(--green)}.checkmark svg{width:15px;height:15px}.completed{text-decoration:line-through;color:var(--muted)}.clock{text-align:center}.ring{--progress:0%;width:min(160px,100%);aspect-ratio:1;margin:16px auto;display:grid;place-items:center;border-radius:50%;background:conic-gradient(var(--accent) var(--progress),var(--line) 0)}.ring>div{width:calc(100% - 9px);aspect-ratio:1;background:var(--paper);border-radius:50%;display:grid;align-content:center}.clock-large .ring{width:min(260px,100%);margin:20px auto}.digits{font-family:Georgia,serif;font-variant-numeric:tabular-nums;font-size:39px;line-height:1.1;letter-spacing:-.05em}.clock-large .digits{font-size:clamp(45px,8vw,76px)}.clock .actions{justify-content:center}.clock .btn{min-width:120px}.month{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;text-align:center}.month-day{min-height:46px;border-radius:9px;border:1px solid transparent;display:grid;place-items:center;align-content:center}.month-dot{min-height:9px;font-size:10px;line-height:9px}.other{opacity:.65}.empty{padding:17px 0;color:var(--muted)}.subhead{margin:21px 0 9px}.album-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(165px,1fr));gap:13px}.album-card{text-align:left;background:var(--paper);border:1px solid var(--line);border-radius:13px;padding:14px;min-height:94px}.album-card:hover,.photo:hover{border-color:var(--accent)}.album-card h3{margin:7px 0 4px}.photo{overflow:hidden;border:1px solid var(--line);border-radius:13px;background:var(--paper);padding:0;text-align:left;min-width:0}.photo img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;background:var(--soft)}.photo span{display:block;padding:7px 10px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.timeline{margin:17px 0}.timeline h3{margin-bottom:9px}.filter{display:flex;gap:9px;flex-wrap:wrap;margin:12px 0}.filter input,.filter select{width:auto;min-width:0}.note{white-space:pre-wrap;overflow-wrap:anywhere}.tag{display:inline-block;border-radius:7px;background:var(--soft);color:var(--accent);padding:2px 7px;font-size:13px}.avatar{width:35px;height:35px;border-radius:50%;display:grid;place-items:center;background:var(--soft);color:var(--accent);flex:none}.mobile-only{display:none}[hidden]{display:none!important}
+dialog{width:min(560px,calc(100% - 24px));max-height:calc(100dvh - 28px);border:1px solid var(--line);border-radius:18px;padding:0;background:var(--paper);color:var(--ink);box-shadow:0 16px 70px #20140d45}dialog.wide{width:min(760px,calc(100% - 24px))}dialog::backdrop{background:#281b166b}.dialog-inner{padding:21px}.dialog-inner h2{margin-bottom:13px}.dialog-inner .actions{margin-top:15px}.fields{display:grid;gap:12px}.fields label{display:grid;gap:4px;font-weight:600}.fields label small{font-weight:400}.split{display:grid;grid-template-columns:1fr 1fr;gap:11px}input,select,textarea{width:100%;min-width:0;border:1px solid var(--line);border-radius:9px;background:var(--bg);padding:8px 10px;min-height:43px}textarea{resize:vertical}.detail-img{display:block;max-width:100%;max-height:53dvh;margin:auto;object-fit:contain}.image-viewport{background:var(--bg);overflow:auto;border-radius:9px;max-height:55dvh}.image-viewport.zoom img{width:170%;max-width:none;max-height:none}.preview-strip{display:flex;gap:6px;overflow:auto}.preview-strip img{width:70px;height:54px;object-fit:cover;border-radius:6px}.error{color:var(--accent);min-height:1.6em}.toast{position:fixed;z-index:5;right:20px;bottom:20px;max-width:min(420px,calc(100vw - 40px));background:var(--ink);color:var(--bg);border-radius:10px;padding:9px 14px;box-shadow:var(--shadow)}.toast:empty{display:none}details>summary{cursor:pointer;color:var(--accent);font-weight:650}
+@media(max-width:930px){.shell{grid-template-columns:178px minmax(0,1fr)}aside{padding-inline:12px}.grid{grid-template-columns:minmax(0,1.6fr) minmax(220px,1fr)}main{padding-inline:21px}.panel{padding:16px}}
+@media(max-width:720px){.shell{display:block}aside{position:fixed;inset:auto 0 0;height:auto;z-index:3;padding:5px 8px max(5px,env(safe-area-inset-bottom));border-top:1px solid var(--line);border-right:0}aside .brand,.aside-end{display:none}nav{display:grid;grid-template-columns:repeat(5,1fr);gap:3px}.nav{padding:3px 1px;min-height:53px;flex-direction:column;justify-content:center;gap:2px;font-size:12px}.mobile-only{display:flex}main{padding:15px 14px 83px}.top{margin-bottom:15px}.hero{padding:22px 17px;min-height:140px}.hero p:last-child{max-width:78%}.drawing{right:-15px;width:138px;height:116px;opacity:.31}.grid{grid-template-columns:1fr}.pagehead{align-items:start;flex-wrap:wrap}.album-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.toast{bottom:74px}.item{gap:8px}.item .ghost{padding-inline:8px}}
+@media(max-width:420px){.album-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.between{gap:6px}.panel-head h2{font-size:20px}.panel-head .actions{gap:4px}.filter input,.filter select{width:100%}}
+.slide img{width:100%;height:174px;object-fit:contain;background:var(--bg);display:block;border-radius:9px}.slide .photo{display:block;width:100%}.slide .actions{margin-top:8px;justify-content:space-between}.album-card[aria-pressed=true]{border-color:var(--accent)}.focus-immersive .shell{display:block}.focus-immersive aside,.focus-immersive .top,.focus-immersive .pagehead,.focus-immersive #focus-side{display:none}.focus-immersive main{max-width:680px}.focus-immersive .grid{display:block}.onboard-mark{margin:0 0 12px}.chart-row{display:grid;grid-template-columns:72px 1fr 64px;gap:10px;align-items:center;padding:4px 0}.chart-row progress{width:100%;accent-color:var(--accent)}
+</style>
+</head>
+<body>
+<div class="shell"><aside id="sidebar"></aside><main id="app"></main></div>
+<dialog id="dialog"></dialog><div id="toast" class="toast" role="status"></div>
+<script>
+"use strict";
+const paths={
+today:'<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18m-12 5h2m3 0h2"/>',
+courses:'<rect x="3" y="5" width="18" height="15" rx="2"/><circle cx="9" cy="10" r="1.3"/><path d="m4 17 5-4 3 3 4-5 4 5"/>',
+focus:'<circle cx="12" cy="13" r="8"/><path d="M9 2h6m-3 7v4l3 2"/>',
+diary:'<path d="M5 4h13a2 2 0 0 1 2 2v14H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Zm2 0v16m3-11h6m-6 4h5"/>',
+community:'<circle cx="9" cy="8" r="3"/><path d="M3 20v-2a6 6 0 0 1 12 0v2m2-15a3 3 0 0 1 0 6m1 3a5 5 0 0 1 3 4v2"/>',
+settings:'<circle cx="12" cy="12" r="3"/><path d="m10 3-.6 2.5-2 .9-2.3-1.1-2 3.4L5 10.5v3l-1.9 1.8 2 3.4 2.3-1.1 2 .9.6 2.5h4l.6-2.5 2-.9 2.3 1.1 2-3.4-1.9-1.8v-3l1.9-1.8-2-3.4-2.3 1.1-2-.9L14 3z"/>',
+plus:'<path d="M12 5v14M5 12h14"/>',check:'<path d="m5 12 4 4 10-10"/>',left:'<path d="m15 5-7 7 7 7"/>',right:'<path d="m9 5 7 7-7 7"/>',close:'<path d="m6 6 12 12M6 18 18 6"/>',play:'<path d="m8 5 12 7-12 7z"/>',lock:'<rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/>'
+};
+const icon=name=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+paths[name]+'</svg>';
+const mark='<span class="mark"><svg viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M6 6h10a11 11 0 0 1 0 22H6z"/><path d="m7 23 6-6 4 4 5-5 4 4"/><circle cx="13" cy="12" r="1.5" fill="currentColor" stroke="none"/></svg></span>';
+const drawing='<svg class="drawing" viewBox="0 0 230 158" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="90" y="18" width="108" height="118" rx="8" fill="var(--paper)" transform="rotate(14 144 77)"/><rect x="45" y="20" width="124" height="118" rx="8" fill="var(--paper)"/><path d="M64 20v118M38 38h15m-15 18h15m-15 18h15m-15 18h15m-15 18h15M80 110h66m-66 12h48"/><rect x="80" y="36" width="72" height="59" rx="3" fill="var(--soft)"/><path d="m80 85 19-19 14 12 20-22 19 19"/><circle cx="102" cy="54" r="5"/><path d="M204 19v18m-9-9h18M26 109v14m-7-7h14"/></svg>';
+const $=selector=>document.querySelector(selector);
+const esc=value=>String(value??"").replace(/[&<>"']/g,x=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[x]));
+const uid=()=>crypto.randomUUID?.()??Date.now().toString(36)+Math.random().toString(36).slice(2);
+const dayMs=86400000;
+const dateKey=(timestamp=Date.now())=>new Date(timestamp+8*3600000).toISOString().slice(0,10);
+const dayNum=date=>Date.parse(date+"T00:00:00Z")/dayMs;
+const add=(date,n)=>new Date((dayNum(date)+n)*dayMs).toISOString().slice(0,10);
+const weekday=date=>new Date(dayNum(date)*dayMs).getUTCDay()||7;
+const monday=date=>add(date,1-weekday(date));
+const cnDays="一二三四五六日";
+const zh=date=>Number(date.slice(5,7))+"月"+Number(date.slice(8))+"日";
+const pretty=date=>zh(date)+" · 周"+cnDays[weekday(date)-1];
+const timeAt=ms=>new Date(ms+8*3600000).toISOString().slice(11,16);
+const colors=["#a35740","#667953","#6d779a","#9a713b","#835e78","#547b78"];
+const sections={today:"今天",courses:"课程",focus:"专注",diary:"日记",community:"社区",settings:"设置"};
+const courseOf=id=>state.courses.find(item=>item.id===id);
+const cname=id=>courseOf(id)?.name??"未分类";
+const colorOf=id=>courseOf(id)?.color??colors[0];
+const clockText=ms=>{const s=Math.max(0,Math.ceil(ms/1000));return String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0");};
+const fmt=ms=>{const s=Math.floor(ms/1000);return s>=60?Math.floor(s/60)+" 分钟":s+" 秒";};
+const empty=message=>'<p class="empty">'+esc(message)+'</p>';
+const badge=message=>'<span class="tag">'+esc(message)+'</span>';
+const btn=(label,action,klass="ghost",glyph="")=>'<button type="button" class="'+klass+'" data-act="'+esc(action)+'">'+(glyph?icon(glyph):"")+esc(label)+'</button>';
+const ib=(glyph,label,action)=>'<button type="button" class="iconbtn" data-act="'+esc(action)+'" aria-label="'+esc(label)+'">'+icon(glyph)+'</button>';
+const op=(value,label,current)=>'<option value="'+esc(value)+'"'+(String(value)===String(current)?" selected":"")+'>'+esc(label)+'</option>';
+const courseOptions=(current,placeholder="未关联课程")=>op("",placeholder,current)+state.courses.map(c=>op(c.id,c.name,current)).join("");
+const input=(name,value="",type="text",rules="")=>'<input name="'+name+'" value="'+esc(value)+'" type="'+type+'" '+rules+'>';
+const select=(name,options)=>'<select name="'+name+'">'+options+'</select>';
+const label=(name,field)=>'<label>'+name+field+'</label>';
+const titles=(title,sub,actions="")=>'<header class="pagehead"><div><h1>'+title+'</h1><p>'+sub+'</p></div><div class="actions">'+actions+'</div></header>';
+const panel=(title,body,actions="",glyph="")=>'<section class="panel"><div class="between panel-head"><h2>'+(glyph?icon(glyph):"")+title+'</h2><div class="actions">'+actions+'</div></div>'+body+'</section>';
+const chip=(label,action,active)=>'<button type="button" class="chip" aria-pressed="'+active+'" data-act="'+action+'">'+label+'</button>';
+const now=dateKey();
+function starter(samples=true){
+ const base={term:{name:"2026 秋季学期",start:monday(now),weeks:20,slots:[["08:05","08:50"],["08:55","09:40"],["10:00","10:45"],["10:50","11:35"],["13:30","14:15"],["14:20","15:05"],["15:20","16:05"],["16:10","16:55"],["18:30","19:15"],["19:20","20:05"]]},courses:[],classes:[],changes:[],tasks:[],photos:[],notes:[],sessions:[],focus:null,finish:null,prefs:{focus:25,short:5,long:15},unlocked:false,samples:false};
+ if(!samples)return base;
+ base.samples=true;
+ base.term.start=add(monday(now),-14);
+ base.courses=[{id:"math",name:"工程复变函数",color:colors[0],teacher:"",sample:true},{id:"digital",name:"数字电子技术",color:colors[1],teacher:"",sample:true},{id:"ai",name:"人工智能导论",color:colors[2],teacher:"",sample:true}];
+ base.classes=[{id:"class-m",course:"math",day:weekday(now),start:3,end:4,mode:"all",from:1,to:20,room:"第 6 教学楼 · 214",sample:true},{id:"class-d",course:"digital",day:weekday(now),start:5,end:6,mode:"all",from:1,to:20,room:"实验楼 · 302",sample:true},{id:"class-a",course:"ai",day:weekday(add(now,1)),start:1,end:2,mode:"all",from:1,to:20,room:"第 1 教学楼 · 106",sample:true}];
+ base.tasks=[{id:"task-m",name:"整理傅里叶变换公式",date:now,course:"math",minutes:25,doneDates:[],repeat:"none",sample:true},{id:"task-d",name:"复习 CMOS 传输门",date:now,course:"digital",minutes:20,doneDates:[],repeat:"none",sample:true}];
+ return base;
+}
+let state,db,storageReady=false,page="today",date=now,view="week",month=now.slice(0,7),album="all",query="",remark="all",fromDate="",toDate="",community="forum",period="day",editDraft=null,timerMode="focus";
+let pending=false,toastHandle,closeGuard=null,dialogUrls=[],imageGeneration=0;
+let imageUrls=new Map();
+function notify(message){$("#toast").textContent=message;clearTimeout(toastHandle);toastHandle=setTimeout(()=>$("#toast").textContent="",3800);}
+function requestResult(request){return new Promise((resolve,reject)=>{request.onsuccess=()=>resolve(request.result);request.onerror=()=>reject(request.error);});}
+async function openDb(){
+ const req=indexedDB.open("paihuixue-demo-v1",1);
+ req.onupgradeneeded=()=>{req.result.createObjectStore("state");req.result.createObjectStore("media");};
+ return requestResult(req);
+}
+async function mediaBlob(id){return requestResult(db.transaction("media").objectStore("media").get(id));}
+function writeState(next,images=[],removed=[]){
+ return new Promise((resolve,reject)=>{
+  const tx=db.transaction(["state","media"],"readwrite");
+  tx.oncomplete=resolve;tx.onabort=()=>reject(tx.error);tx.onerror=()=>reject(tx.error);
+  tx.objectStore("state").put(next,"app");
+  const store=tx.objectStore("media");
+  for(const [id,blob] of images)store.put(blob,id);
+  for(const id of removed)store.delete(id);
+ });
+}
+async function update(fn,{images=[],removed=[],renderPage=true}={}){
+ if(!storageReady)throw Error("本地存储不可用，请用普通浏览器窗口打开。");
+ if(pending)throw Error("正在保存，请稍后再试。");
+ pending=true;
+ try{
+  const next=structuredClone(state);
+  fn(next);
+  await writeState(next,images,removed);
+  state=next;
+  for(const id of removed){if(imageUrls.has(id))URL.revokeObjectURL(imageUrls.get(id));imageUrls.delete(id);}
+  if(renderPage)render();
+ }finally{pending=false;}
+}
+function replace(list,item){const index=list.findIndex(x=>x.id===item.id); if(index<0)list.push(item);else list[index]=item;}
+function omit(list,id){return list.filter(x=>x.id!==id);}
+function weekOf(d){return Math.floor((dayNum(d)-dayNum(state.term.start))/7)+1;}
+function classBase(rule,d){const week=weekOf(d);const slot=state.term.slots;return {...rule,key:rule.id+"@"+d,date:d,original:d,time:slot[rule.start-1]?.[0]??"00:00",until:slot[rule.end-1]?.[1]??"00:00",week};}
+function applies(rule,d){
+ const w=weekOf(d);
+ if(rule.day!==weekday(d)||w<1||w>state.term.weeks)return false;
+ if(rule.mode==="custom")return rule.custom.includes(w);
+ return w>=rule.from&&w<=rule.to&&(rule.mode==="all"||w%2===(rule.mode==="odd"?1:0));
+}
+function classesOn(d){
+ const list=[];
+ for(const rule of state.classes){
+  const override=state.changes.find(change=>change.key===rule.id+"@"+d);
+  if(applies(rule,d)&&!override)list.push(classBase(rule,d));
+ }
+ for(const change of state.changes){
+  if(change.date!==d||change.cancelled)continue;
+  const rule=state.classes.find(x=>x.id===change.ruleId);
+  if(rule||!change.ruleId)list.push({...change,course:rule?.course??change.course,time:state.term.slots[change.start-1]?.[0]??"00:00",until:state.term.slots[change.end-1]?.[1]??"00:00"});
+ }
+ return list.sort((a,b)=>a.time.localeCompare(b.time));
+}
+function tasksOn(d){
+ return state.tasks.filter(t=>d>=t.date&&(!t.until||d<t.until)&&!t.skipped?.includes(d)&&(t.date===d||t.repeat==="daily"||t.repeat==="weekly"&&(dayNum(d)-dayNum(t.date))%7===0)).sort((a,b)=>(a.time||"99").localeCompare(b.time||"99"));
+}
+function intervalTotal(start,end){
+ return state.sessions.reduce((total,s)=>total+s.segments.reduce((n,[a,b])=>n+Math.max(0,Math.min(b,end)-Math.max(a,start)),0),0);
+}
+const boundary=d=>dayNum(d)*dayMs-8*3600000;
+function dayTotal(d){return intervalTotal(boundary(d),boundary(add(d,1)));}
+function weekTotal(d){const start=monday(d);return intervalTotal(boundary(start),boundary(add(start,7)));}
+
+
+
+
+function navItem(key,extra=""){return '<button class="nav '+extra+'" data-act="page:'+key+'"'+(page===key?' aria-current="page"':'')+'>'+icon(key)+sections[key]+'</button>';}
+function render(){
+ document.body.classList.toggle("focus-immersive",immersive&&page==="focus");
+ const title=sections[page];
+ $("#sidebar").innerHTML='<button class="brand" data-act="page:today">'+mark+'<span><strong>拍回学</strong><small>DALE</small></span></button><nav aria-label="主导航">'+["today","courses","focus","diary","community"].map(key=>navItem(key)).join("")+'</nav><div class="aside-end">'+navItem("settings")+'</div>';
+ $("#app").innerHTML='<div class="top"><span class="crumb">拍回学 / '+title+'</span><div class="row"><span class="status">'+(storageReady?"本机保存":"预览模式")+'</span><span class="mobile-only">'+ib("settings","设置","page:settings")+'</span></div></div>'+({today:renderToday,courses:renderCourses,focus:renderFocus,diary:renderDiary,community:renderCommunity,settings:renderSettings}[page])();
+ refreshClock();
+ loadImages();
+}
+function setPage(next){
+ if(next!==page){page=next;window.scrollTo(0,0);}
+ render();
+}
+function calendar(){
+ if(view==="week"){
+  const start=monday(date);
+  return '<div class="week">'+Array.from({length:7},(_,i)=>{const d=add(start,i);return '<button class="day" data-act="date:'+d+'" aria-pressed="'+(date===d)+'" aria-label="'+pretty(d)+'"><small>'+(d===dateKey()?"今天":"周"+cnDays[i])+'</small><strong>'+Number(d.slice(8))+'</strong></button>';}).join("")+'</div>';
+ }
+ const start=monday(month+"-01");
+ return '<div class="between"><div class="row">'+ib("left","上个月","month:-1")+'<strong>'+month.replace("-"," 年 ")+' 月</strong>'+ib("right","下个月","month:1")+'</div>'+btn("回今天","today","link")+'</div><div class="month" style="margin:8px 0">'+[...cnDays].map(x=>'<small>'+x+'</small>').join("")+Array.from({length:42},(_,i)=>{
+  const d=add(start,i);
+  return '<button class="month-day '+(d.startsWith(month)?"":"other")+'" data-act="date:'+d+'" aria-pressed="'+(date===d)+'" aria-label="'+pretty(d)+'">'+Number(d.slice(8))+'<span class="month-dot">'+(classesOn(d).length||tasksOn(d).length?"●":"")+'</span></button>';
+ }).join("")+'</div>';
+}
+function classRow(c){
+ return '<div class="item"><span class="time">'+c.time+'</span><span class="stripe" style="--course:'+colorOf(c.course)+'"></span><div class="grow"><h3>'+esc(cname(c.course))+'</h3><small>'+c.start+'–'+c.end+' 节 · '+esc(c.room||"地点待定")+(c.teacher?" · "+esc(c.teacher):"")+'</small></div>'+btn("详情","class:"+c.key,"link")+'</div>';
+}
+function taskRow(t){
+ const done=t.doneDates.includes(date);
+ return '<div class="item"><button class="taskcheck" data-act="toggleTask:'+t.id+'" aria-label="'+(done?"撤销完成":"完成")+esc(t.name)+'"><span class="checkmark '+(done?"checked":"")+'">'+(done?icon("check"):"")+'</span></button><div class="grow"><h3 class="'+(done?"completed":"")+'">'+esc(t.name)+'</h3><small>'+[t.time,t.course?cname(t.course):"",t.minutes?t.minutes+" 分钟":"",t.priority==="high"?"高优先级":"",t.repeat==="daily"?"每日":t.repeat==="weekly"?"每周":""].filter(Boolean).map(esc).join(" · ")+'</small></div>'+(!done?ib("play","开始任务专注","taskFocus:"+t.id):"")+btn("编辑","task:"+t.id,"link")+'</div>';
+}
+function profileShortcut(){
+ const goal=state.profile?.goal;
+ const options={"整理课堂照片":["导入课堂照片","import"],"跟进课表与学习计划":["添加今日任务","task:"],"建立专注习惯":["打开专注","page:focus"],"备考":["复习收藏照片","reviewFavorites"]};
+ const shortcut=options[goal];
+ return shortcut&&date===dateKey()?'<div class="actions" style="margin-top:12px">'+btn(shortcut[0],shortcut[1],"ghost")+'</div>':"";
+}
+function renderToday(){
+ const courses=classesOn(date),tasks=tasksOn(date),week=weekOf(date);
+ const endDone=tasks.filter(t=>t.doneDates.includes(date)).length;
+ const inTerm=week>0&&week<=state.term.weeks;
+ const scheduleActions=btn("回今天","today","link")+ib("left","上一周","week:-1")+ib("right","下一周","week:1")+btn("新增排课","planClass","ghost","plus");
+ const schedule=panel("学习日历",'<div class="filter">'+chip("周视图","view:week",view==="week")+chip("月视图","view:month",view==="month")+btn("学期与排课","schedule","link")+'</div>'+calendar()+'<div class="between"><h3>'+pretty(date)+'</h3>'+btn("单日加课","oneClass","link")+'</div>'+(courses.length?courses.map(classRow).join(""):empty("这一天没有排课。")),scheduleActions,"today");
+ const plans=panel("学习计划",'<p class="muted">已完成 '+endDone+' / '+tasks.length+' 项</p>'+(tasks.length?tasks.map(taskRow).join(""):empty("这一天没有任务。")),btn("添加任务","task:","ghost","plus"),"check");
+ const review=panel("收藏回看",favoriteSlide(),btn("课程相册","page:courses","link"));
+ const summary=dayTotal(dateKey());
+ return '<section class="hero"><p class="eyebrow">'+esc(state.term.name)+(inTerm?" / 第 "+week+" 周":"")+'</p><h1>'+(state.profile?.nickname&&date===dateKey()?esc(state.profile.nickname)+'，你好':'')+(state.profile?.nickname&&date===dateKey()?'':pretty(date))+'</h1><p>'+(date===dateKey()&&state.profile?.nickname?pretty(date)+"，今天":date===dateKey()?"今天":"这一天")+'有 '+courses.length+' 节课、'+tasks.length+' 项学习计划。</p>'+profileShortcut()+drawing+'</section><div class="grid"><div class="stack">'+schedule+plans+'</div><div class="stack">'+panel("番茄钟",clockMarkup(false)+'<p class="subhead muted">今日已专注 '+fmt(summary)+'</p>',"", "focus")+review+'</div></div>';
+}
+let slideId="", slideHistory=[], slidePlaying=!matchMedia("(prefers-reduced-motion: reduce)").matches;
+function favoriteSlide(){
+ const list=state.photos.filter(p=>p.favorite&&!p.deleted);
+ if(!list.length){slideId="";slideHistory=[];return empty("在照片详情点「加入收藏」，它就会出现在首页。")+btn("导入照片","import","link");}
+ if(!list.some(p=>p.id===slideId)){slideId=list[Math.floor(Math.random()*list.length)].id;slideHistory=[];}
+ const p=list.find(p=>p.id===slideId);
+ return '<div class="slide">'+photoCard(p)+'<div class="actions"><small>'+list.length+' 张收藏</small><div class="actions">'+(list.length>1?ib("left","上一张收藏","slideBack")+btn(slidePlaying?"暂停":"播放","slidePlay","link")+ib("right","随机下一张","slideNext"):"")+'</div></div></div>';
+}
+function moveSlide(back=false){
+ const list=state.photos.filter(p=>p.favorite&&!p.deleted&&p.id!==slideId);
+ if(!list.length)return;
+ if(back){
+  const previous=slideHistory.pop();
+  if(list.some(x=>x.id===previous))slideId=previous;
+  else slideId=list[Math.floor(Math.random()*list.length)].id;
+ }else{slideHistory.push(slideId);slideHistory=slideHistory.slice(-30);slideId=list[Math.floor(Math.random()*list.length)].id;}
+ const slide=$(".slide");
+ if(slide){slide.outerHTML=favoriteSlide();loadImages();}
+}
+function photoCard(p){return '<button class="photo" data-act="photo:'+p.id+'"><img data-media="'+p.id+'" alt="'+esc(p.name)+'"><span>'+esc(p.note||p.name)+'</span></button>';}
+let photoKind="all";
+const kindOf=photo=>photo.kind==="exam"?"exam":"classroom";
+const kindField=kind=>label("资料分类",select("kind",op("classroom","课堂资料",kind)+op("exam","考试试卷",kind)));
+function filteredPhotos(){
+ const keyword=query.toLocaleLowerCase().trim();
+ return state.photos.filter(p=>(album==="trash"?p.deleted:!p.deleted)&&(album==="all"||album==="trash"||album==="favorite"&&p.favorite||p.course===album)&&(album==="trash"||photoKind==="all"||kindOf(p)===photoKind)&&(remark==="all"||(remark==="with")===Boolean(p.note))&&(!fromDate||p.date>=fromDate)&&(!toDate||p.date<=toDate)&&(!keyword||[p.note,p.name,cname(p.course)].some(x=>x.toLocaleLowerCase().includes(keyword)))).sort((a,b)=>b.date.localeCompare(a.date)||b.added-a.added);
+}
+function renderCourses(){
+ const active=state.photos.filter(p=>!p.deleted);
+ const used=new Set(active.map(p=>p.course).filter(Boolean)).size;
+ const albums=state.courses.map(c=>'<button class="album-card" data-act="album:'+c.id+'" aria-pressed="'+(album===c.id)+'"><span class="stripe" style="--course:'+c.color+';display:inline-block;min-height:11px;width:11px"></span><h3>'+esc(c.name)+'</h3><small>'+active.filter(p=>p.course===c.id).length+' 张照片</small></button>').join("");
+ const records=filteredPhotos(),groups=new Map();
+ for(const p of records){if(!groups.has(p.date))groups.set(p.date,[]);groups.get(p.date).push(p);}
+ const timeline=[...groups].map(([d,photos])=>'<section class="timeline"><h3>'+pretty(d)+'</h3><div class="album-grid">'+photos.map(photoCard).join("")+'</div></section>').join("");
+ const filters='<form class="filter" id="photo-filters">'+input("query",query,"search",'aria-label="搜索照片" placeholder="搜索课程名或照片备注"')+'<select name="remark" aria-label="备注筛选">'+op("all","全部备注",remark)+op("with","有备注",remark)+op("without","无备注",remark)+'</select>'+input("from",fromDate,"date",'aria-label="起始日期"')+input("to",toDate,"date",'aria-label="结束日期"')+'<button class="ghost" type="submit">筛选</button>'+btn("清空","clearFilter","link")+'</form>';
+ const activeTitle=album==="all"?"照片时间轴":album==="trash"?"回收站":album==="favorite"?"收藏照片":album===""?"未分类":esc(cname(album));
+ return titles("课程相册",state.unlocked?"已模拟解锁完整相册":active.length+" / 30 张照片 · "+used+" / 3 个课程相册",btn("新增课程","course:","ghost","plus")+btn("导入照片","import","btn","plus"))+
+ '<div class="stack"><section class="panel"><div class="actions" style="margin-bottom:13px">'+chip("全部","album:all",album==="all")+chip("未分类","album:",album==="")+chip("收藏","album:favorite",album==="favorite")+chip("回收站","album:trash",album==="trash")+'</div><div class="album-grid">'+albums+'</div></section>'+
+ panel(photoKind==="exam"&&album!=="trash"?"考试试卷 · "+activeTitle:activeTitle,(album==="trash"?"":'<div class="filter" aria-label="资料分类">'+chip("全部资料","photoKind:all",photoKind==="all")+chip("课堂资料","photoKind:classroom",photoKind==="classroom")+chip("考试试卷","photoKind:exam",photoKind==="exam")+'</div>')+filters+(album==="trash"?'<p class="muted">可恢复照片，或确认后永久删除。</p>':"")+(timeline||empty(album==="trash"?"回收站为空。":"暂无符合条件的照片，可从本地导入。")),courseOf(album)?btn("编辑课程","course:"+album,"ghost"):"")+'</div>';
+}
+async function loadImages(){
+ const generation=++imageGeneration;
+ const images=[...$("#app").querySelectorAll("img[data-media]")];
+ const wanted=new Set(images.map(img=>img.dataset.media));
+ for(const [id,url] of imageUrls){if(!wanted.has(id)){URL.revokeObjectURL(url);imageUrls.delete(id);}}
+ if(!storageReady)return;
+ await Promise.all(images.map(async img=>{
+  const id=img.dataset.media;
+  try{
+   let url=imageUrls.get(id);
+   if(!url){const blob=await mediaBlob(id);if(!blob||generation!==imageGeneration)return;url=URL.createObjectURL(blob);imageUrls.set(id,url);}
+   img.src=url;
+  }catch{img.alt="原图暂时无法读取";}
+ }));
+}
+const modeLabel={focus:"专注",countdown:"单次倒计时",stopwatch:"正计时",flow:"心流计时",short:"短休息",long:"长休息",flowrest:"心流休息"};
+const timerPresets={classic:[25,5,15,"经典"],deep:[50,10,20,"深度"],sprint:[15,3,10,"短冲刺"]};
+const focusModes=new Set(["focus","countdown","stopwatch","flow"]);
+const openEnded=mode=>mode==="stopwatch"||mode==="flow";
+const elapsed=(f,t=Date.now())=>f.spent+(f.started===null?0:Math.max(0,t-f.started));
+let immersive=false, statsWindow="week";
+function remaining(f,t=Date.now()){return Math.max(0,f.total-f.spent-(f.started===null?0:Math.max(0,t-f.started)));}
+function clockMarkup(full){
+ const f=state.focus,mode=f?.mode??timerMode;
+ const chips=full?'<div class="actions">'+Object.entries(modeLabel).filter(([key])=>key!=="flowrest").map(([k,v])=>chip(v,"mode:"+k,k===mode)).join("")+'</div>':"";
+ return '<div class="clock '+(full?"clock-large":"")+'">'+chips+'<div class="ring" aria-hidden="true"><div><span class="digits"></span><small class="clock-state"></small></div></div><div class="actions"><button class="btn focus-toggle" type="button" data-act="toggleClock"></button>'+(f?btn(focusModes.has(f.mode)?"结束":"跳过休息","stopClock","ghost"):full?btn("设置时长","preferences","ghost"):"")+'</div></div>';
+}
+function refreshClock(){
+ const f=state.focus,mode=f?.mode??(page==="today"?"focus":timerMode),minutes=state.prefs[mode];
+ const runningUp=openEnded(mode);
+ const left=runningUp?(f?elapsed(f):0):f?remaining(f):(minutes??(mode==="countdown"?state.prefs.single??45:state.prefs.focus))*60000;
+ const percentage=f&&!runningUp?(1-left/f.total)*100:0;
+ for(const ring of document.querySelectorAll(".ring")){
+  ring.style.setProperty("--progress",percentage+"%");
+  ring.querySelector(".digits").textContent=clockText(left);
+  ring.querySelector(".clock-state").textContent=f?(f.started===null?"已暂停":modeLabel[mode]+"中"):modeLabel[mode];
+  ring.setAttribute("aria-hidden","false");
+ }
+ for(const button of document.querySelectorAll(".focus-toggle"))button.textContent=f?(f.started===null?"继续":"暂停"):"开始"+modeLabel[mode];
+}
+function renderFocus(){
+ const f=state.focus,t=state.tasks.find(x=>x.id===f?.task);
+ const summary=reportPanel();
+ const history=[...state.sessions].sort((a,b)=>b.ended-a.ended);
+ const finish=state.finish;
+ const result=finish?panel("上次完成",'<p>'+esc(finish.text)+'</p><div class="actions subhead">'+(finish.ms?btn("写学习日记","diaryFrom:"+finish.id,"ghost")+(finish.nextMode||finish.mode==="focus"?btn("开始"+modeLabel[finish.nextMode??(finish.long?"long":"short")]+(finish.restMinutes?" "+finish.restMinutes+" 分钟":""),"restNext","ghost"):""):"")+(finish.task&&state.tasks.some(x=>x.id===finish.task)?btn("标记任务完成","finishTask","link"):"")+'</div>'):"";
+ return titles("专注","选择适合这次学习的计时方式。",btn("沉浸视图","immersive"))+'<div class="grid"><div class="stack">'+panel("番茄钟",clockMarkup(true)+focusTools()+(t?'<p class="subhead muted" style="text-align:center">当前任务 · '+esc(t.name)+'</p>':f?.course?'<p class="subhead muted" style="text-align:center">'+esc(cname(f.course))+'</p>':!f?'<div class="actions subhead" style="justify-content:center">'+btn("关联课程或任务","focusLink","link")+'</div>':""))+result+'</div><div class="stack" id="focus-side">'+summary+panel("专注记录",history.length?history.map(s=>'<div class="item"><div class="grow"><h3>'+esc(s.taskName||(s.course?cname(s.course):"自由专注"))+'</h3><small>'+pretty(dateKey(s.ended))+' · '+timeAt(s.ended)+(" · "+(s.manual?"手动补记":modeLabel[s.mode??"focus"])+(s.early?" · 提前结束":""))+'</small></div><strong>'+fmt(s.ms)+'</strong></div>').join(""):empty("完成一次专注后，记录会出现在这里。"),btn("手动补记","manual","link")+btn("导出 CSV","focusCSV","link"))+'</div></div>';
+}
+function focusTools(){
+ const p=state.prefs,mode=state.focus?.mode??timerMode;
+ const hints={focus:"按专注和休息循环。",countdown:"定时结束，适合限时做题。",stopwatch:"自主结束，按实际用时记录。",flow:"自主结束，结算后建议休息专注时长的 1/5。"};
+ const description=hints[mode];
+ return '<div class="actions subhead" style="justify-content:center">'+btn(ambientNode?"关闭背景声":"播放背景声","ambient","link")+(immersive?btn("退出沉浸","immersive","ghost"):"")+'</div>'+
+ (!state.focus&&mode==="focus"?'<div class="actions" style="justify-content:center">'+Object.entries(timerPresets).map(([k,v])=>chip(v[3]+" "+v[0]+"/"+v[1],"preset:"+k,p.focus===v[0]&&p.short===v[1]&&p.long===v[2])).join("")+'</div>':"")+
+ (description?'<p class="muted" style="margin-top:8px;text-align:center">'+description+'</p>':"");
+}
+function reportPanel(){
+ const today=dateKey(), days=statsWindow==="month"?30:7;
+ const range=Array.from({length:days},(_,i)=>add(today,i-days+1));
+ const values=range.map(dayTotal),max=Math.max(1,...values);
+ const target=state.prefs.goal??60;
+ const goal=dayTotal(today)/60000;
+ const min=boundary(range[0]),end=boundary(add(today,1));
+ const byCourse=new Map();
+ for(const s of state.sessions){
+  const amount=s.segments.reduce((sum,[a,b])=>sum+Math.max(0,Math.min(b,end)-Math.max(a,min)),0);
+  if(amount)byCourse.set(s.course??"",amount+(byCourse.get(s.course??"")??0));
+ }
+ const courseRows=[...byCourse].sort((a,b)=>b[1]-a[1]).map(([id,total])=>'<div class="item"><div class="grow">'+esc(id?cname(id):"自由专注")+'</div><strong>'+fmt(total)+'</strong></div>').join("");
+ const rows=range.map((d,i)=>'<div class="chart-row"><small>'+zh(d)+'</small><progress aria-label="'+zh(d)+' '+fmt(values[i])+'" max="'+max+'" value="'+values[i]+'"></progress><small>'+fmt(values[i])+'</small></div>').join("");
+ return panel("专注统计",'<p>今日 '+fmt(dayTotal(today))+' / 目标 '+target+' 分钟</p><progress style="width:100%;accent-color:var(--accent)" aria-label="今日专注目标" max="'+target+'" value="'+Math.min(goal,target)+'"></progress><div class="filter">'+chip("近 7 天","stats:week",days===7)+chip("近 30 天","stats:month",days===30)+'</div><p class="muted">累计 '+fmt(values.reduce((sum,n)=>sum+n,0))+'</p>'+(days===30?'<details><summary>查看每日记录</summary>'+rows+'</details>':rows)+(courseRows?'<h3 class="subhead">按课程</h3>'+courseRows:""));
+}
+function renderDiary(){
+ const list=[...state.notes].sort((a,b)=>b.date.localeCompare(a.date)||b.updated-a.updated);
+ return titles("学习日记","默认仅自己可见，内容保存在当前浏览器。",btn("写日记","diary:","btn","plus"))+'<div class="stack">'+(list.length?list.map(n=>panel(esc(n.title),'<p class="muted">'+pretty(n.date)+' · '+esc(n.draft?"草稿":n.publicIntent?"公开意向 · 本地":"仅自己")+(n.session?" · 专注 "+fmt(n.session.ms):"")+'</p><p class="note subhead">'+esc(n.body)+'</p>',btn("编辑","diary:"+n.id,"link"))).join(""):panel("日记记录",empty("可以记录今天的收获，也可以从番茄钟的结算页开始写。")))+"</div>";
+}
+const posts=[{title:"课后十分钟，怎么整理板书照片？",board:"学习方法",who:"木页",body:"我会先写下上课时卡住的那一步，再把原图放到对应课程。下次回看时，从备注里的问题开始做。"},
+{title:"用一张纸梳理傅里叶变换的常用公式",board:"课程学习",who:"云栖",body:"先按照变换、逆变换和性质分区，再挑一道典型题检验是否真的会用。"}];
+function renderCommunity(){
+ const tabs='<div class="filter">'+chip("学习论坛","community:forum",community==="forum")+chip("好友榜","community:rank",community==="rank")+'</div>';
+ const rows=community==="forum"?posts.map((p,i)=>'<div class="item"><span class="avatar">'+p.who[0]+'</span><div class="grow"><h3>'+p.title+'</h3><small>'+p.board+' · '+p.who+'</small></div>'+btn("查看","post:"+i,"link")+'</div>').join("")+'<div class="item"><div class="grow">'+badge("广告位示意")+'</div></div>':
+ '<div class="filter">'+chip("日榜","period:day",period==="day")+chip("周榜","period:week",period==="week")+'</div>'+["云栖","木页","小林"].map((n,i)=>'<div class="item"><span class="avatar">'+(i+1)+'</span><div class="grow">'+n+'</div><strong>'+([87,62,41][i]*(period==="week"?4:1))+' 分钟</strong></div>').join("");
+ return titles("社区","离线示例数据。公开发布、好友同步和广告投放待接入。")+panel(community==="forum"?"学习论坛":"好友排行榜",tabs+rows);
+}
+function renderSettings(){
+ return titles("设置","管理学期、学习记录和本地资料。")+'<div class="stack">'+panel("学习设置",'<div class="item"><div class="grow"><h3>学期与排课</h3><small>课表永久免费 · '+esc(state.term.name)+'</small></div>'+btn("打开","schedule")+'</div><div class="item"><div class="grow"><h3>番茄钟时长</h3><small>'+state.prefs.focus+' 分钟专注 · '+state.prefs.short+' 分钟短休息</small></div>'+btn("编辑","preferences")+'</div>')+
+ panel("学习档案",'<p class="muted">'+esc(state.profile?.major||"可选填年龄段、学习阶段和专业。")+'</p><div class="actions subhead">'+btn("编辑学习档案","profile")+'</div>')+
+ panel("本地资料",'<p class="muted">备份包含照片原件、课表、任务、专注记录与日记。备份文件为明文，请自行保管。</p><div class="actions subhead">'+btn("导出备份","backup","btn")+btn("导入并合并","restore")+(state.samples?btn("清理示例排课与任务","cleanSamples","link"):"")+'</div>')+
+ panel("买断演示",'<p class="muted">¥5 一次性解锁完整功能 · 论坛保留广告。模拟操作不会扣费。</p><div class="actions subhead">'+btn(state.unlocked?"查看模拟权益":"查看 ¥5 买断","buy")+'</div>')+'</div>';
+}
+
+
+function clearDialogUrls(){for(const url of dialogUrls)URL.revokeObjectURL(url);dialogUrls=[];}
+function dialogUrl(blob){const url=URL.createObjectURL(blob);dialogUrls.push(url);return url;}
+let dialogSerial=0;
+function closeDialog(force=false){
+ if(!force&&closeGuard&&!closeGuard())return;
+ closeGuard=null;
+ $("#dialog").close();
+ clearDialogUrls();
+ dialogSerial++;
+}
+$("#dialog").addEventListener("cancel",event=>{event.preventDefault();closeDialog();});
+function modal(title,body,wide=false){
+ clearDialogUrls();
+ closeGuard=null;
+ dialogSerial++;
+ const dialog=$("#dialog");
+ dialog.classList.toggle("wide",wide);
+ dialog.innerHTML='<div class="dialog-inner"><div class="between"><h2>'+title+'</h2>'+ib("close","关闭","close")+'</div>'+body+'<p class="error" id="form-error" role="status"></p></div>';
+ if(!dialog.open)dialog.showModal();
+}
+function formModal(title,markup,save,{extra="",wide=false,guard=false,initial,submit="保存",after}={}){
+ modal(title,'<form id="edit"><div class="fields">'+markup+'</div><div class="actions"><button type="submit" class="btn">'+submit+'</button>'+btn("取消","close","link")+extra+'</div></form>',wide);
+ const form=$("#edit");
+ let dirty=false;
+ if(guard){form.addEventListener("input",()=>dirty=true);closeGuard=()=>!dirty||confirm("还有未保存的更改，确定关闭？");}
+ initial?.(form);
+ form.addEventListener("submit",async event=>{
+  event.preventDefault();
+  if(form.dataset.saving)return;
+  const button=event.submitter;
+  form.dataset.saving="true";
+  if(button)button.disabled=true;
+  const serial=dialogSerial;
+  const data=new FormData(form,button);
+  try{
+   if((await save(data,form))!==false&&serial===dialogSerial){closeDialog(true);after?.();}
+  }catch(error){if(serial===dialogSerial)$("#form-error").textContent=error.message||"保存失败。";}
+  finally{delete form.dataset.saving;if(button)button.disabled=false;}
+ });
+}
+const str=(f,k)=>String(f.get(k)??"").trim();
+const num=(f,k)=>Number(f.get(k));
+function saySave(fn,message,opts){return update(fn,opts).then(()=>notify(message));}
+function courseForm(id,after){
+ const c=courseOf(id);
+ const choices=colors.map((color,i)=>op(color,["陶棕","苔绿","灰蓝","赭金","豆沙","青灰"][i],c?.color)).join("");
+ formModal(c?"编辑课程":"新增课程",label("课程名称",input("name",c?.name,"text",'required maxlength="60"'))+label("教师",input("teacher",c?.teacher,"text",'maxlength="40"'))+label("课程标记",select("color",choices)),async f=>{
+  const name=str(f,"name");
+  if(!name)throw Error("请填写课程名称。");
+  await saySave(next=>replace(next.courses,{...c,id:c?.id??uid(),name,teacher:str(f,"teacher"),color:str(f,"color"),sample:false}),"课程已保存");
+ },{guard:true,after});
+}
+function schedule(){
+ modal("学期与排课",'<p>'+esc(state.term.name)+' · '+esc(state.term.start)+' 起 · '+state.term.weeks+' 周</p><div class="actions">'+btn("编辑学期","term","ghost")+btn("新增排课","planClass","btn","plus")+'</div>'+
+ (state.classes.length?state.classes.map(c=>'<div class="item"><div class="grow"><h3>'+esc(cname(c.course))+'</h3><small>周'+cnDays[c.day-1]+' · '+c.start+'–'+c.end+' 节 · '+weekLabel(c)+'</small></div>'+btn("编辑","planClass:"+c.id,"link")+'</div>').join(""):empty("暂无固定排课。")));
+}
+function termForm(){
+ const t=state.term;
+ formModal("编辑学期",label("学期名称",input("name",t.name,"text",'required maxlength="60"'))+
+ '<div class="split">'+label("第 1 周星期一",input("start",t.start,"date","required"))+label("学期周数",input("weeks",t.weeks,"number",'required min="1" max="35"'))+'</div><small>时区为北京时间（UTC+8）。</small><details><summary>设置各节上课时间</summary>'+t.slots.map(([a,b],i)=>'<div class="split">'+label("第 "+(i+1)+" 节开始",input("a"+i,a,"time","required"))+label("结束",input("b"+i,b,"time","required"))+'</div>').join("")+'</details>',async f=>{
+  const name=str(f,"name"),start=str(f,"start");
+  if(!name||weekday(start)!==1)throw Error("请填写学期名称，并选择星期一作为开学日期。");
+  const slots=t.slots.map((_,i)=>[str(f,"a"+i),str(f,"b"+i)]);
+  if(slots.some(([a,b],i)=>a>=b||i>0&&a<slots[i-1][1]))throw Error("各节时间须按顺序排列，且结束时间晚于开始时间。");
+  await saySave(next=>{next.term={name,start,weeks:num(f,"weeks"),slots};},"学期已保存");
+ },{guard:true});
+}
+const weekLabel=c=>c.mode==="custom"?"第 "+c.custom.join("、")+" 周":"第 "+c.from+"–"+c.to+" 周"+(c.mode==="odd"?" · 单周":c.mode==="even"?" · 双周":"");
+const sectionOpts=current=>state.term.slots.map((_,i)=>op(i+1,"第 "+(i+1)+" 节",current)).join("");
+function classForm(id,instance=null,extra=false){
+ const rule=state.classes.find(x=>x.id===id);
+ const single=instance||extra;
+ const current=instance||rule||{};
+ const courseField=instance?'<p>'+esc(cname(instance.course))+'</p>':label("课程",select("course",courseOptions(current.course,"请选择课程")))+btn("新增课程","newCourseForSchedule","link");
+ const dateFields=single?label("上课日期",input("date",current.date||date,"date","required")):
+ label("星期",select("day",[...cnDays].map((x,i)=>op(i+1,"星期"+x,current.day??weekday(date))).join("")));
+ const recurrence=single?"":'<div class="split">'+label("从第几周",input("from",current.from??1,"number",'min="1" max="35" required'))+label("到第几周",input("to",current.to??state.term.weeks,"number",'min="1" max="35" required'))+'</div>'+label("周次",select("mode",[["all","每周"],["odd","单周"],["even","双周"],["custom","指定周次"]].map(([k,v])=>op(k,v,current.mode)).join("")))+label("指定周次（逗号分隔）",input("custom",current.custom?.join(","),"text",'placeholder="例如 1,3,8"'));
+ formModal(instance?"单次调课":extra?"单日加课":rule?"编辑固定排课":"新增固定排课",courseField+dateFields+'<div class="split">'+label("开始节次",select("start",sectionOpts(current.start??1)))+label("结束节次",select("end",sectionOpts(current.end??2)))+'</div>'+recurrence+label("教室",input("room",current.room,"text",'maxlength="80"'))+label("教师",input("teacher",current.teacher,"text",'maxlength="40"'))+reminderField(current.reminder),async f=>{
+  const cid=instance?.course||str(f,"course");
+  const fields={course:cid,start:num(f,"start"),end:num(f,"end"),room:str(f,"room"),teacher:str(f,"teacher")||courseOf(cid)?.teacher||"",reminder:num(f,"reminder")};
+  if(!courseOf(cid))throw Error("请选择课程，也可以先新建课程。");
+  if(fields.start>fields.end)throw Error("结束节次不能早于开始节次。");
+  if(single){
+   const d=str(f,"date");
+   const overlaps=classesOn(d).filter(c=>c.key!==instance?.key&&c.start<=fields.end&&c.end>=fields.start);
+   if(overlaps.length&&!confirm("与 "+overlaps.map(c=>cname(c.course)).join("、")+" 的节次重叠。仍保存？"))return false;
+   await saySave(next=>{
+    const key=instance?.key??uid();
+    const change={...fields,id:key,key,date:d,ruleId:instance?.ruleId??(id||null),original:instance?.original??d};
+    replace(next.changes,change);
+   },"课次已保存");
+   return;
+  }
+  const mode=str(f,"mode"),from=num(f,"from"),to=num(f,"to");
+  const custom=[...new Set(str(f,"custom").split(/[,，\s]+/).filter(Boolean).map(Number))];
+  if(mode==="custom"?(!custom.length||custom.some(w=>!Number.isInteger(w)||w<1||w>state.term.weeks)):(from>to||to>state.term.weeks))throw Error("请填写学期范围内的有效周次。");
+  const newRule={...fields,id:rule?.id??uid(),day:num(f,"day"),from,to,mode,custom};
+  const conflicts=new Set();
+  for(let d=add(state.term.start,newRule.day-1);weekOf(d)<=state.term.weeks;d=add(d,7)){
+   if(applies(newRule,d))for(const c of classesOn(d)){if(c.id!==rule?.id&&c.ruleId!==rule?.id&&c.start<=newRule.end&&c.end>=newRule.start)conflicts.add(cname(c.course));}
+  }
+  if(conflicts.size&&!confirm("与 "+[...conflicts].join("、")+" 的节次重叠。仍保存？"))return false;
+  await saySave(next=>replace(next.classes,newRule),"固定排课已保存");
+ },{guard:true,extra:rule&&!single?btn("删除排课","removeRule:"+rule.id,"link"):""});
+}
+function occurrence(key){return classesOn(date).find(c=>c.key===key);}
+function classDetail(key){
+ const c=occurrence(key);
+ if(!c)return;
+ const linked=state.photos.filter(p=>!p.deleted&&p.classKey===key);
+ modal(esc(cname(c.course)),'<p>'+pretty(date)+' · '+c.time+'–'+c.until+' · '+esc(c.room||"教室待定")+'</p><div class="actions">'+btn("导入本节照片","importClass:"+key,"btn")+btn("安排任务","classTask:"+key)+btn("单次调课","moveClass:"+key)+btn("取消该课次","cancelClass:"+key,"link")+'</div>'+(linked.length?'<div class="item">'+linked.length+' 张已关联照片 '+btn("打开课程相册","openAlbum:"+c.course,"link")+'</div>':""));
+}
+function taskForm(id,course=""){
+ const t=state.tasks.find(x=>x.id===id);
+ const repeated=t&&t.repeat!=="none";
+ const editingOccurrence=t&&t.date!==date;
+ formModal(t?"编辑任务":"添加任务",
+ label("任务名称",input("name",t?.name,"text",'required maxlength="90"'))+
+ '<div class="split">'+label("计划日期",input("date",editingOccurrence?date:t?.date??date,"date","required"))+label("计划时间",input("time",t?.time,"time"))+'</div><div class="split">'+
+ label("预计分钟",input("minutes",t?.minutes||"","number",'min="1" max="720"'))+label("优先级",select("priority",[["normal","普通"],["high","高"]].map(([k,v])=>op(k,v,t?.priority)).join("")))+'</div>'+
+ label("关联课程",select("course",courseOptions(t?.course??course)))+
+ label("重复",select("repeat",[["none","不重复"],["daily","每天"],["weekly","每周"]].map(([k,v])=>op(k,v,t?.repeat)).join("")))+
+ (repeated?label("更改范围",select("scope",op("one","仅这一天","one")+op("future","这一天及以后","one"))):"")+
+ label("备注",'<textarea rows="2" name="detail" maxlength="500">'+esc(t?.detail)+'</textarea>')+reminderField(t?.reminder),async f=>{
+  if(!str(f,"name"))throw Error("请输入任务名称。");
+  const scope=str(f,"scope");
+  const newDate=str(f,"date");
+  const immediate={id:t?.id??uid(),name:str(f,"name"),date:newDate,time:str(f,"time"),minutes:num(f,"minutes"),course:str(f,"course"),repeat:str(f,"repeat"),priority:str(f,"priority"),detail:str(f,"detail"),reminder:num(f,"reminder"),doneDates:t?.doneDates??[],skipped:t?.skipped??[]};
+  if(!repeated&&t?.doneDates.includes(t.date)&&t.date!==newDate)immediate.doneDates=immediate.doneDates.map(d=>d===t.date?newDate:d);
+  await saySave(next=>{
+   if(repeated){
+    const old=next.tasks.find(x=>x.id===t.id);
+    if(scope==="one"){old.skipped=[...new Set([...old.skipped??[],date])];immediate.repeat="none";}
+    else{old.until=date;}
+    immediate.id=uid();
+    immediate.doneDates=scope==="one"?(t.doneDates.includes(date)?[newDate]:[]):t.doneDates.filter(d=>d>=date).map(d=>d===date?newDate:d);
+    immediate.skipped=[];
+   }
+   replace(next.tasks,immediate);
+  },"任务已保存");
+  date=newDate;month=date.slice(0,7);render();
+ },{guard:true,extra:t?btn(repeated?"取消这一天":"删除任务","deleteTask:"+id,"link"):""});
+}
+function extDate(file){return dateKey(file.lastModified||Date.now());}
+function checkImage(blob){
+ return new Promise((resolve,reject)=>{
+  if(!["image/jpeg","image/png","image/webp"].includes(blob.type)){reject(Error("支持 JPG、PNG 和 WebP"));return;}
+  if(blob.size>25*1024*1024){reject(Error("图片超过 25 MB"));return;}
+  const url=URL.createObjectURL(blob),img=new Image();
+  img.onload=()=>{URL.revokeObjectURL(url);resolve();};
+  img.onerror=()=>{URL.revokeObjectURL(url);reject(Error("图片无法解码"));};
+  img.src=url;
+ });
+}
+async function sha(blob){
+ if(crypto.subtle){
+  const digest=await crypto.subtle.digest("SHA-256",await blob.arrayBuffer());
+  return Array.from(new Uint8Array(digest),x=>x.toString(16).padStart(2,"0")).join("");
+ }
+ const bytes=new Uint8Array(await blob.arrayBuffer());
+ let hash=2166136261;
+ for(const byte of bytes)hash=Math.imul(hash^byte,16777619);
+ return "local:"+bytes.length+":"+(hash>>>0).toString(16);
+}
+function usesActivePhotos(next,cid,count=1,ignore=""){
+ if(next.unlocked)return true;
+ const active=next.photos.filter(p=>!p.deleted&&p.id!==ignore);
+ const courses=new Set(active.map(p=>p.course).filter(Boolean));
+ return active.length+count<=30&&(!cid||courses.has(cid)||courses.size<3);
+}
+function importPhotos(course="",linked=null,kind="classroom"){
+ if(!storageReady){notify("本地存储不可用，无法保留导入的照片。");return;}
+ formModal("从本机导入照片",
+ label("选择图片",'<input type="file" name="files" accept="image/jpeg,image/png,image/webp" multiple required><small>支持 JPG、PNG、WebP，每批最多 50 张，每张不超过 25 MB。</small>')+
+ '<div class="preview-strip" id="previews"></div><p class="muted" id="file-count"></p>'+
+ label("归档课程",select("course",courseOptions(course,"未分类")))+kindField(kind)+label("归档日期",input("date",linked?.date??"","date")+ '<small>留空时使用照片文件的修改日期。</small>')+(linked?'<p class="muted">归档到原课程时自动关联本节课。</p>':"")+
+ '<label style="display:flex;align-items:center"><input style="width:auto;min-height:auto" type="checkbox" name="duplicate">保留重复照片</label>',
+ async(f,form)=>{
+  const cid=str(f,"course"),chosen=str(f,"date"),files=[...form.elements.files.files];
+  if(files.length>50)throw Error("每批最多 50 张，请缩小选择范围。");
+  const hashes=new Set(state.photos.map(p=>p.hash));
+  const images=[],records=[],failed=[];
+  let dup=0,limit=0;
+  const quota={unlocked:state.unlocked,photos:[...state.photos]};
+  for(const file of files){
+   try{
+    await checkImage(file);
+    const hash=await sha(file);
+    if(hashes.has(hash)&&!f.has("duplicate")){dup++;continue;}
+    if(!usesActivePhotos(quota,cid)){limit++;continue;}
+    const id=uid(),added=Date.now(),d=chosen||extDate(file);
+    const photo={id,name:file.name,course:cid,kind:str(f,"kind"),date:d,source:chosen?"手动指定":"文件修改日期",added,note:"",hash,classKey:linked?.course===cid?linked.key:""};
+    hashes.add(hash);records.push(photo);quota.photos.push(photo);images.push([id,file]);
+   }catch(error){failed.push(file.name+"（"+error.message+"）");}
+  }
+  if(records.length){await update(next=>next.photos.push(...records),{images});album=cid||"all";if(kind==="exam"||str(f,"kind")==="exam"||photoKind!=="all")photoKind=str(f,"kind");setPage("courses");}
+  const result="已导入 "+records.length+" 张"+(dup?" · 跳过重复 "+dup+" 张":"")+(limit?" · 超过免费额度 "+limit+" 张":"")+(failed.length?" · 失败 "+failed.length+" 张":"");
+  if(limit||failed.length||dup){
+   form.elements.files.value="";
+   $("#previews").replaceChildren();
+   $("#form-error").textContent=result+(failed.length?"。"+failed.slice(0,4).join("、"):"")+(limit?"。可在设置中体验模拟买断。":"");
+   return false;
+  }
+  notify(result);
+ },{submit:"导入",initial:form=>form.elements.files.addEventListener("change",()=>{
+  clearDialogUrls();
+  const files=[...form.elements.files.files];
+  $("#file-count").textContent=files.length?"已选择 "+files.length+" 张":"";
+  $("#previews").replaceChildren(...files.slice(0,8).map(file=>{const img=new Image();img.src=dialogUrl(file);img.alt=file.name;return img;}));
+ })});
+}
+async function photoDetail(id){
+ const p=state.photos.find(x=>x.id===id);
+ if(!p)return;
+ const viewed=page==="courses"?filteredPhotos():state.photos.filter(x=>!x.deleted).sort((a,b)=>b.added-a.added);
+ const index=viewed.findIndex(x=>x.id===id);
+ const previous=viewed[index-1],next=viewed[index+1];
+ const draft=p.draft??p.note;
+ const enter=state.courses.some(c=>c.id===p.course)?p.course:"";
+ formModal("照片详情",'<div class="image-viewport" id="image-viewport"><p class="empty" id="photo-loading">正在读取原图…</p></div><div class="between"><small class="grow">'+esc(p.name)+'</small><div class="actions">'+(previous?ib("left","上一张","photo:"+previous.id):"")+(index>=0&&next?ib("right","下一张","photo:"+next.id):"")+btn("放大 / 还原","zoom","link")+btn("导出原图","original:"+id,"link")+'</div></div><small>导入 '+pretty(dateKey(p.added))+' '+timeAt(p.added)+' · 归档来源：'+esc(p.source)+'</small>'+
+ (p.deleted?'<p class="note">'+esc(p.note)+'</p>':label("课程",select("course",courseOptions(enter,"未分类")))+kindField(kindOf(p))+label("归档日期",input("date",p.date,"date","required"))+label("私人备注",'<textarea name="note" maxlength="2000" rows="4" placeholder="当时在学什么？哪里没听懂？">'+esc(draft)+'</textarea>')),
+ async f=>{
+  if(p.deleted){closeDialog(true);return false;}
+  const cid=str(f,"course"),newDate=str(f,"date"),note=str(f,"note");
+  if(!usesActivePhotos(state,cid,1,p.id)&&p.course!==cid)throw Error("目标课程超出免费相册额度。");
+  await saySave(s=>{
+   const record=s.photos.find(x=>x.id===p.id);
+   Object.assign(record,{course:cid,kind:str(f,"kind"),date:newDate,note,draft:null,source:p.date===newDate?p.source:"手动修改",classKey:p.course===cid&&p.date===newDate?p.classKey:""});
+  },"照片归档已保存");
+ },{wide:true,guard:!p.deleted,submit:p.deleted?"返回":"保存",extra:p.deleted?btn("恢复照片","restorePhoto:"+id)+btn("永久删除","purgePhoto:"+id,"link"):btn(p.favorite?"取消收藏":"加入收藏","favorite:"+id)+btn("存备注草稿","photoDraft:"+id,"link")+btn("移到回收站","trashPhoto:"+id,"link")});
+ const serial=dialogSerial;
+ const blob=await mediaBlob(id);
+ if(serial!==dialogSerial)return;
+ if(!blob){$("#photo-loading").textContent="原图缺失，备注仍然可以查看。";return;}
+ const img=new Image();img.src=dialogUrl(blob);img.alt=p.name;img.className="detail-img";
+ $("#image-viewport").replaceChildren(img);
+}
+
+
+let focusLink={course:"",task:"",date:now,taskName:""};
+async function startTimer(mode,link={}){
+ if(state.focus){notify("请先结束当前计时。");return;}
+ prepareSound();
+ await update(next=>{next.focus=makeTimer(next,mode,link);});
+}
+function makeTimer(next,mode,link={},minutes){
+ const length=minutes??(mode==="countdown"?next.prefs.single??45:next.prefs[mode]);
+ return {id:uid(),mode,total:openEnded(mode)?null:length*60000,spent:0,started:Date.now(),segments:[],...link};
+}
+function capture(f,at){
+ if(f.started===null)return;
+ const elapsedMs=Math.min(openEnded(f.mode)?Infinity:f.total-f.spent,Math.max(0,at-f.started));
+ if(elapsedMs>0)f.segments.push([f.started,f.started+elapsedMs]);
+ f.spent+=elapsedMs;
+ f.started=null;
+}
+async function finalize(early,keep=true){
+ const f=state.focus;
+ if(!f||pending)return;
+ const stamp=Date.now();
+ await update(next=>{
+  const session=next.focus;
+  capture(session,stamp);
+  const saved=keep&&focusModes.has(session.mode)&&session.spent>0;
+  const finishedPomodoro=saved&&session.mode==="focus"&&!early;
+  const ended=session.segments.at(-1)?.[1]??stamp;
+  if(saved){
+   const {id,course,task,taskName,spent,segments}=session;
+   if(!next.sessions.some(x=>x.id===id))next.sessions.push({id,course,task,taskName,ms:spent,segments,ended,early,mode:session.mode});
+  }
+  const count=next.sessions.filter(s=>!s.early&&!s.manual&&(s.mode??"focus")==="focus").length;
+  const long=finishedPomodoro&&count%(next.prefs.rounds??4)===0;
+  const nextMode=session.mode==="flow"&&saved?"flowrest":session.mode==="focus"&&saved?(long?"long":"short"):"";
+  const restMinutes=nextMode==="flowrest"?Math.max(1,Math.min(60,Math.round(session.spent/300000))):undefined;
+  const {course,task,taskName,date:taskDate}=session.chain??session;
+  const chain={course,task,taskName,date:taskDate};
+  const autoAllowed=!early&&stamp-ended<5000;
+  next.finish={id:session.id,mode:session.mode,ms:saved?session.spent:0,task:saved?session.task:"",date:session.date??dateKey(ended),long,nextMode,restMinutes,chain,text:saved?"已记录 "+fmt(session.spent)+" 专注"+(early?" · 提前结束":""):focusModes.has(session.mode)?"本次专注已放弃":early?"已跳过休息":"休息结束"};
+  next.focus=null;
+  if(autoAllowed&&finishedPomodoro&&next.prefs.autoRest)next.focus=makeTimer(next,nextMode,{chain});
+  if(autoAllowed&&["short","long"].includes(session.mode)&&next.prefs.autoFocus){
+   if(chain.date!==dateKey()||!next.tasks.some(t=>t.id===chain.task&&!t.doneDates.includes(chain.date))){delete chain.task;delete chain.taskName;delete chain.date;}
+   next.focus=makeTimer(next,"focus",chain);
+  }
+ });
+ timerMode=f.mode==="flow"?"flow":f.mode==="stopwatch"?"stopwatch":f.mode==="countdown"?"countdown":"focus";
+ if(!early&&!openEnded(f.mode))playChime();
+ render();
+ notify(state.finish.text);
+}
+async function toggleClock(){
+ const f=state.focus;
+ if(!f){await startTimer(page==="today"?"focus":timerMode,focusLink);focusLink={};return;}
+ if(!openEnded(f.mode)&&remaining(f)===0){await finalize(false);return;}
+ prepareSound();
+ await update(next=>{
+  if(next.focus.started===null)next.focus.started=Date.now();
+  else capture(next.focus,Date.now());
+ });
+}
+function tick(){
+ if(!state)return;
+ refreshClock();
+ if(state.focus&&state.focus.started!==null&&!openEnded(state.focus.mode)&&remaining(state.focus)===0&&!pending)finalize(false).catch(error=>notify(error.message));
+}
+const seenReminders=new Set();
+function reminderField(value=0){
+ return label("页内提醒",select("reminder",op(0,"关闭",value)+[5,10,15,30].map(m=>op(m,"提前 "+m+" 分钟",value)).join(""))+'<small>页面开启时显示提醒。任务须设置时间。</small>');
+}
+function checkReminders(){
+ if(!storageReady||document.hidden)return;
+ const now=Date.now(),today=dateKey(now);
+ const soon=[];
+ for(const d of [today,add(today,1)]){
+  for(const item of [...classesOn(d),...tasksOn(d)]){
+   if(!item.reminder||!item.time||item.doneDates?.includes(d))continue;
+   const due=Date.parse(d+"T"+item.time+":00+08:00")-item.reminder*60000;
+   const key=(item.key??item.id)+"@"+due;
+   if(now<due||now>=due+60000||seenReminders.has(key))continue;
+   seenReminders.add(key);
+   soon.push((item.name??cname(item.course))+" "+item.time);
+  }
+ }
+ if(soon.length)notify("即将开始 · "+soon.join("、"));
+}
+let audio, ambientNode;
+function prepareSound(){
+ try{
+  audio??=new AudioContext();
+  if(audio.state==="suspended")audio.resume().catch(()=>{});
+ }catch{}
+}
+function playChime(){
+ if(!state.prefs.sound||audio?.state!=="running")return;
+ for(const [i,hz] of [523.25,659.25,783.99].entries()){
+  const at=audio.currentTime+i*.14;
+  const tone=audio.createOscillator(),gain=audio.createGain();
+  tone.frequency.value=hz;
+  gain.gain.setValueAtTime(.09,at);
+  gain.gain.exponentialRampToValueAtTime(.001,at+.36);
+  tone.connect(gain).connect(audio.destination);tone.start(at);tone.stop(at+.37);
+ }
+}
+function toggleAmbient(){
+ if(ambientNode){ambientNode.stop();ambientNode=null;render();return;}
+ prepareSound();
+ if(!audio){notify("当前浏览器无法播放背景声。");return;}
+ const clip=audio.createBuffer(1,audio.sampleRate*3,audio.sampleRate);
+ const samples=clip.getChannelData(0);
+ let brown=0;
+ for(let i=0;i<samples.length;i++){
+  const white=Math.random()*2-1;
+  brown=(brown+.02*white)/1.02;
+  samples[i]=state.prefs.noise==="white"?white*.07:brown*.72;
+ }
+ ambientNode=audio.createBufferSource();
+ ambientNode.buffer=clip;ambientNode.loop=true;ambientNode.connect(audio.destination);ambientNode.start();
+ render();
+}
+function preferences(){
+ const p=state.prefs;
+ const numeric=(title,key,value,min,max)=>label(title,input(key,value,"number",'required min="'+min+'" max="'+max+'"'));
+ const check=(key,title)=>'<label style="display:flex;align-items:center"><input style="width:auto;min-height:auto" type="checkbox" name="'+key+'" '+(p[key]?"checked":"")+'>'+title+'</label>';
+ formModal("番茄钟设置",'<div class="split">'+numeric("专注（分钟）","focus",p.focus,5,120)+numeric("单次倒计时（分钟）","single",p.single??45,1,180)+numeric("短休息（分钟）","short",p.short,1,60)+numeric("长休息（分钟）","long",p.long,1,60)+numeric("几轮后长休息","rounds",p.rounds??4,1,12)+numeric("每日专注目标（分钟）","goal",p.goal??60,5,720)+'</div>'+check("autoRest","完成番茄后自动开始休息")+check("autoFocus","休息结束后自动开始下一轮")+check("sound","播放结束提示音")+label("背景声",select("noise",op("brown","棕噪声",p.noise)+op("white","白噪声",p.noise)))+'<small>自动循环和声音依赖页面保持开启。</small>',async f=>{
+  await saySave(next=>{
+   next.prefs={...next.prefs,...Object.fromEntries(["focus","single","short","long","rounds","goal"].map(k=>[k,num(f,k)])),autoRest:f.has("autoRest"),autoFocus:f.has("autoFocus"),sound:f.has("sound"),noise:str(f,"noise")};
+  },"番茄钟设置已保存");
+  if(ambientNode&&p.noise!==state.prefs.noise){toggleAmbient();toggleAmbient();}
+ });
+}
+function manualFocus(){
+ formModal("手动补记专注",'<div class="split">'+label("日期",input("date",dateKey(),"date",'required max="'+dateKey()+'"'))+label("开始时间",input("time",timeAt(Date.now()-25*60000),"time","required"))+'</div>'+label("持续时间（分钟）",input("duration",25,"number",'required min="1" max="720"'))+label("课程",select("course",courseOptions("")))+label("学习内容",input("name","","text",'maxlength="80"'))+'<small>补记计入个人统计，并标记来源。</small>',async f=>{
+  const a=Date.parse(str(f,"date")+"T"+str(f,"time")+":00+08:00"),ms=num(f,"duration")*60000;
+  if(a+ms>Date.now())throw Error("结束时间不能晚于现在。");
+  await saySave(s=>{
+   s.sessions.push({id:uid(),course:str(f,"course"),taskName:str(f,"name"),ms,segments:[[a,a+ms]],ended:a+ms,manual:true,mode:"stopwatch"});
+  },"专注已补记");
+ });
+}
+function focusCSV(){
+ const cell=value=>{
+  let t=String(value??"");
+  if(/^[\s]*[=+\-@]/.test(t)||/^[\t\r\n]/.test(t))t="'"+t;
+  return '"'+t.replaceAll('"','""')+'"';
+ };
+ const rows=[["日期","结束时间","课程","任务","模式","秒数","来源"],...state.sessions.map(s=>[dateKey(s.ended),timeAt(s.ended),s.course?cname(s.course):"",s.taskName,s.manual?"手动补记":modeLabel[s.mode??"focus"],Math.round(s.ms/1000),s.manual?"手动":s.early?"提前结束":"计时"])];
+ download(new Blob(["\uFEFF"+rows.map(row=>row.map(cell).join(",")).join("\r\n")],{type:"text/csv;charset=utf-8"}),"PaiHuiXue-focus-"+dateKey()+".csv");
+}
+function openFocusLink(){
+ const available=tasksOn(date);
+ formModal("关联专注",label("课程",select("course",courseOptions(focusLink.course)))+label("今日视图中的任务",select("task",op("","无任务",focusLink.task)+available.map(t=>op(t.id,t.name,focusLink.task)).join(""))),async f=>{
+  const task=available.find(t=>t.id===str(f,"task"));
+  focusLink={course:task?.course||str(f,"course"),task:task?.id,taskName:task?.name,date};
+  const mode=focusModes.has(timerMode)?timerMode:"focus";
+  await startTimer(mode,focusLink);
+  focusLink={};
+ },{submit:"开始专注"});
+}
+function diaryForm(id,sessionId){
+ const n=state.notes.find(x=>x.id===id);
+ const s=state.sessions.find(x=>x.id===sessionId);
+ const session=n?.session??(s?{id:s.id,ms:s.ms}:null);
+ formModal(n?"编辑日记":"写学习日记",
+ label("标题",input("title",n?.title,"text",'maxlength="70" placeholder="今天学了什么？"'))+
+ label("日期",input("date",n?.date??dateKey(),"date","required"))+
+ label("正文",'<textarea name="body" rows="6" maxlength="3000" placeholder="记录今天的收获或一个还没弄明白的问题。">'+esc(n?.body)+'</textarea>')+
+ label("可见范围",select("visibility",op("private","仅自己",n?.publicIntent?"public":"private")+op("public","公开意向（本地预览）",n?.publicIntent?"public":"private")))+
+ '<small>公开意向仅保存在本机。'+(session?" 已关联专注 "+fmt(session.ms)+"。":"")+'</small>'+
+ label("保存状态",select("status",op("entry","完成记录",n?.draft?"draft":"entry")+op("draft","存为草稿",n?.draft?"draft":"entry"))),async f=>{
+  const body=str(f,"body"),title=str(f,"title"),draft=str(f,"status")==="draft";
+  if(!body&&!draft)throw Error("请输入日记正文。");
+  if(!body&&!title)throw Error("请填写标题或正文。");
+  const entry={id:n?.id??uid(),title:title||"学习记录",body,date:str(f,"date"),publicIntent:str(f,"visibility")==="public",draft,session,updated:Date.now()};
+  await saySave(next=>replace(next.notes,entry),draft?"日记草稿已保存":"日记已保存到本机");
+  setPage("diary");
+ },{guard:true,extra:n?btn("删除日记","deleteDiary:"+n.id,"link"):""});
+}
+function download(blob,name){
+ const url=URL.createObjectURL(blob),anchor=document.createElement("a");
+ anchor.href=url;anchor.download=name;document.body.append(anchor);anchor.click();anchor.remove();
+ setTimeout(()=>URL.revokeObjectURL(url),30000);
+}
+const dataUrl=blob=>new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(r.result);r.onerror=()=>rej(r.error);r.readAsDataURL(blob);});
+async function backup(){
+ if(!storageReady)throw Error("本地存储不可用。");
+ const snapshot=structuredClone(state);
+ const media={};
+ for(const p of snapshot.photos){const b=await mediaBlob(p.id);if(!b)throw Error("缺少原图："+p.name);media[p.id]=await dataUrl(b);}
+ delete snapshot.focus;delete snapshot.finish;delete snapshot.unlocked;delete snapshot.profile;delete snapshot.onboarded;
+ download(new Blob([JSON.stringify({format:"paihuixue",version:1,state:snapshot,media})],{type:"application/json"}),"PaiHuiXue-backup-"+dateKey()+".json");
+ notify("备份已导出");
+}
+const validDate=d=>typeof d==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(d)&&Number.isFinite(dayNum(d))&&add(d,0)===d;
+const validTime=t=>typeof t==="string"&&/^([01]\d|2[0-3]):[0-5]\d$/.test(t);
+const validID=id=>typeof id==="string"&&/^[\w@-]{1,100}$/.test(id);
+const listOf=(list,validate)=>Array.isArray(list)&&list.every(validate)&&new Set(list.map(x=>x.id)).size===list.length;
+const validSpan=x=>Number.isInteger(x.start)&&Number.isInteger(x.end)&&x.start>=1&&x.end>=x.start&&x.end<=10;
+const baseRecord=x=>x&&validID(x.id);
+function validateState(s){
+ const t=s?.term;
+ if(!t||typeof t.name!=="string"||!validDate(t.start)||weekday(t.start)!==1||!Number.isInteger(t.weeks)||t.weeks<1||t.weeks>35||!Array.isArray(t.slots)||t.slots.length!==10||!t.slots.every((v,i)=>Array.isArray(v)&&v.length===2&&v.every(validTime)&&v[0]<v[1]&&(i===0||t.slots[i-1][1]<=v[0])))return false;
+ if(!listOf(s.courses,c=>baseRecord(c)&&typeof c.name==="string"&&c.name.trim().length>0&&colors.includes(c.color)))return false;
+ const course=id=>id===""||s.courses.some(c=>c.id===id);
+ if(!listOf(s.classes,c=>baseRecord(c)&&course(c.course)&&Boolean(c.course)&&validSpan(c)&&Number.isInteger(c.day)&&c.day>=1&&c.day<=7&&["all","odd","even","custom"].includes(c.mode)&&Number.isInteger(c.from)&&Number.isInteger(c.to)&&(c.mode!=="custom"||Array.isArray(c.custom)&&c.custom.every(Number.isInteger))))return false;
+ if(!listOf(s.changes,c=>baseRecord(c)&&c.key===c.id&&course(c.course)&&validSpan(c)&&validDate(c.date)&&validDate(c.original)&&(!c.ruleId||s.classes.some(r=>r.id===c.ruleId))))return false;
+ if(!listOf(s.tasks,x=>baseRecord(x)&&typeof x.name==="string"&&validDate(x.date)&&course(x.course)&&["none","daily","weekly"].includes(x.repeat)&&Array.isArray(x.doneDates)&&x.doneDates.every(validDate)&&(!x.skipped||Array.isArray(x.skipped)&&x.skipped.every(validDate))&&(!x.until||validDate(x.until))&&(!x.time||validTime(x.time))))return false;
+ if(!listOf(s.photos,p=>baseRecord(p)&&course(p.course)&&validDate(p.date)&&typeof p.name==="string"&&typeof p.note==="string"&&typeof p.source==="string"&&typeof p.hash==="string"&&Number.isFinite(p.added)&&p.added>0&&p.added<8640000000000000-8*3600000))return false;
+ if(!listOf(s.notes,n=>baseRecord(n)&&validDate(n.date)&&typeof n.title==="string"&&typeof n.body==="string"&&(!n.session||Number.isFinite(n.session.ms)&&n.session.ms>=0)))return false;
+ if(!listOf(s.sessions,x=>baseRecord(x)&&Number.isFinite(x.ended)&&x.ended>0&&x.ended<8640000000000000-8*3600000&&Number.isFinite(x.ms)&&x.ms>=0&&Array.isArray(x.segments)&&x.segments.every(v=>Array.isArray(v)&&v.length===2&&v.every(Number.isFinite)&&v[0]<=v[1])))return false;
+ return s.prefs&&["focus","short","long"].every(key=>Number.isInteger(s.prefs[key])&&s.prefs[key]>0&&s.prefs[key]<=120);
+}
+function decodeMedia(data){
+ const match=typeof data==="string"&&data.match(/^data:(image\/(?:jpeg|png|webp));base64,([A-Za-z0-9+/=]+)$/);
+ if(!match)throw Error("备份中的图片格式无效。");
+ const binary=atob(match[2]);
+ return new Blob([Uint8Array.from(binary,char=>char.charCodeAt(0))],{type:match[1]});
+}
+function restore(){
+ const keys=["courses","classes","changes","tasks","photos","notes","sessions"];
+ formModal("导入本地备份",label("选择备份文件",'<input name="file" type="file" accept=".json,application/json" required>')+
+ '<p class="muted">同 ID 的记录保留本机版本。合并课表时采用备份的学期起始日与节次，请先预览。</p><p id="restore-summary" class="muted"></p>',async f=>{
+  const file=f.get("file");
+  let bundle;
+  try{bundle=JSON.parse(await file.text());}catch{throw Error("无法读取 JSON 备份。");}
+  if(bundle?.format!=="paihuixue"||bundle.version!==1||!validateState(bundle.state)||!bundle.media||typeof bundle.media!=="object")throw Error("备份文件损坏或版本不受支持。");
+  const incoming=bundle.state;
+  const newPhotos=[],images=[];
+  const quota={unlocked:state.unlocked,photos:[...state.photos]};
+  let skipped=0;
+  for(const p of incoming.photos){
+   if(!Object.hasOwn(bundle.media,p.id))throw Error("备份缺少原图："+p.name);
+   if(quota.photos.some(x=>x.id===p.id))continue;
+   const blob=decodeMedia(bundle.media[p.id]);
+   await checkImage(blob);
+   if(!p.deleted&&!usesActivePhotos(quota,p.course)){skipped++;continue;}
+   quota.photos.push(p);newPhotos.push(p);images.push([p.id,blob]);
+  }
+  const newCount=key=>incoming[key].filter(record=>!state[key].some(x=>x.id===record.id)).length;
+  const summary="将合并 "+newCount("classes")+" 条排课、"+newCount("tasks")+" 项任务、"+newPhotos.length+" 张照片、"+newCount("notes")+" 篇日记。"+(skipped?" "+skipped+" 张照片超过免费额度，将跳过。":"")+" 学期将采用「"+incoming.term.name+"」的起始日和节次。";
+  $("#restore-summary").textContent=summary;
+  if(!confirm(summary+" 确认合并？"))return false;
+  await saySave(next=>{
+   next.term=incoming.term;
+   for(const key of keys){
+    const records=key==="photos"?newPhotos:incoming[key];
+    const existing=new Set(next[key].map(x=>x.id));
+    next[key].push(...records.filter(x=>!existing.has(x.id)));
+   }
+  },"备份已合并",{images});
+ },{submit:"预览并合并"});
+}
+function buy(){
+ modal("¥5 一次性买断",'<p>模拟购买 · 无自动续费</p><ul><li>完整课表永久免费</li><li>体验解除相册的 3 门课程、30 张照片限制</li><li>公开日记、好友榜和论坛互动为线上版权益</li><li>论坛保留广告</li></ul><div class="actions">'+btn(state.unlocked?"已模拟解锁":"模拟解锁","unlock","btn")+(state.unlocked?btn("恢复免费体验状态","lockDemo","link"):"")+'</div>');
+}
+function showMonth(offset){
+ const d=new Date(Date.parse(month+"-01T00:00:00Z"));
+ d.setUTCMonth(d.getUTCMonth()+offset);
+ month=d.toISOString().slice(0,7);
+ render();
+}
+function profileForm(first=false){
+ const profile=state.profile??{};
+ const options=(items,current)=>op("","暂不填写",current)+items.map(v=>op(v,v,current)).join("");
+ formModal(first?"建立学习档案":"编辑学习档案",
+ (first?'<div class="onboard-mark">'+mark+'</div><p>欢迎使用拍回学。以下信息用于个性化首页，可跳过或稍后在设置修改。</p>':"")+
+ label("昵称",input("nickname",profile.nickname,"text",'maxlength="24" placeholder="可选"'))+
+ label("年龄段",select("age",options(["18 岁以下","18–22 岁","23–25 岁","26–30 岁","31 岁及以上"],profile.age)))+
+ label("学习阶段",select("stage",options(["高中及以下","本科 / 专科","研究生","在职 / 自学","其他"],profile.stage)))+
+ label("专业或学习方向",input("major",profile.major,"text",'maxlength="60" placeholder="例如 人工智能"'))+
+ label("学习目标",select("goal",options(["整理课堂照片","跟进课表与学习计划","建立专注习惯","备考","其他"],profile.goal)))+
+ '<small>资料保存在当前浏览器。</small>',async f=>{
+  await saySave(s=>{s.profile=Object.fromEntries(["nickname","age","stage","major","goal"].map(k=>[k,str(f,k)]));s.onboarded=true;},"学习档案已保存");
+ },{submit:first?"保存并进入":"保存",extra:btn(first?"跳过问卷":"清空档案","skipProfile","link")});
+ if(first){
+  $("#dialog").querySelector(".iconbtn").hidden=true;
+  $("#edit").querySelector('[data-act="close"]').hidden=true;
+  closeGuard=()=>false;
+ }
+}
+const actionHandlers={
+ profile:()=>profileForm(),
+ reviewFavorites:()=>{album="favorite";photoKind="all";query="";remark="all";fromDate="";toDate="";setPage("courses");},
+ skipProfile:async()=>{await update(s=>{s.profile=null;s.onboarded=true;});closeDialog(true);},
+ favorite:async id=>{
+  const p=state.photos.find(x=>x.id===id);
+  if(!p||p.deleted)return;
+  await saySave(s=>{s.photos.find(x=>x.id===id).favorite=!p.favorite;},p.favorite?"已取消收藏":"已加入收藏");
+  const button=$("#edit")?.querySelector('[data-act="favorite:'+id+'"]');
+  if(button)button.textContent=p.favorite?"加入收藏":"取消收藏";
+ },
+ slideBack:()=>moveSlide(true),
+ slideNext:()=>moveSlide(),
+ slidePlay:()=>{slidePlaying=!slidePlaying;const slide=$(".slide");if(slide){slide.outerHTML=favoriteSlide();loadImages();}},
+ page:value=>setPage(value),
+ date:value=>{date=value;month=value.slice(0,7);render();},
+ week:value=>{date=add(date,7*Number(value));month=date.slice(0,7);render();},
+ month:value=>showMonth(Number(value)),
+ today:()=>{date=dateKey();month=date.slice(0,7);render();},
+ view:value=>{view=value;render();},
+ schedule,term:termForm,course:courseForm,close:()=>closeDialog(),
+ planClass:id=>classForm(id),oneClass:()=>classForm(null,null,true),
+ newCourseForSchedule:()=>{if(!closeGuard||closeGuard())courseForm("",()=>classForm());},
+ removeRule:async id=>{if(confirm("删除这条固定排课及其调停课安排？已导入的照片会保留。")){await saySave(s=>{s.classes=omit(s.classes,id);s.changes=s.changes.filter(c=>c.ruleId!==id);},"排课已删除");closeDialog(true);}},
+ class:classDetail,
+ moveClass:key=>{const c=occurrence(key);if(c)classForm(c.ruleId??(key.includes("@")?c.id:null),c);},
+ cancelClass:async key=>{
+  const c=occurrence(key);
+  if(c&&confirm("取消 "+pretty(date)+" 的这一次课程？")){
+   await saySave(s=>replace(s.changes,{...c,id:key,key,ruleId:c.ruleId??(key.includes("@")?c.id:null),cancelled:true}),"已取消该课次");
+   closeDialog(true);
+  }
+ },
+ classTask:key=>taskForm("",occurrence(key)?.course),
+ task:id=>taskForm(id),
+ deleteTask:async id=>{if(confirm("移除这项任务？")){
+  await saySave(s=>{const t=s.tasks.find(x=>x.id===id);if(t.repeat==="none")s.tasks=omit(s.tasks,id);else t.skipped=[...new Set([...t.skipped??[],date])];},"任务已移除");
+  closeDialog(true);
+ }},
+ toggleTask:id=>update(s=>{const t=s.tasks.find(x=>x.id===id);t.doneDates=t.doneDates.includes(date)?t.doneDates.filter(d=>d!==date):[...t.doneDates,date];}),
+ taskFocus:async id=>{
+  if(state.focus){setPage("focus");notify("已有计时，请先完成当前专注。");return;}
+  const t=state.tasks.find(x=>x.id===id);
+  timerMode=focusModes.has(timerMode)?timerMode:"focus";await startTimer(timerMode,{task:id,taskName:t.name,course:t.course,date});setPage("focus");
+ },
+ album:value=>{album=value;render();},
+ openAlbum:value=>{closeDialog(true);album=value;setPage("courses");},
+ clearFilter:()=>{query="";remark="all";fromDate="";toDate="";render();},
+ photoKind:value=>{photoKind=value;render();},
+ import:()=>importPhotos(courseOf(album)?album:"",null,photoKind==="exam"?"exam":"classroom"),
+ importClass:key=>{const c=occurrence(key);if(c)importPhotos(c.course,c);},
+ photo:id=>{if(!closeGuard||closeGuard())return photoDetail(id);},
+ zoom:()=>$("#image-viewport")?.classList.toggle("zoom"),
+ original:async id=>{const p=state.photos.find(x=>x.id===id);const blob=await mediaBlob(id);if(!blob)throw Error("无法读取原图。");download(blob,p.name);},
+ photoDraft:async id=>{
+  const draft=$("#edit").elements.note.value;
+  await saySave(s=>{s.photos.find(p=>p.id===id).draft=draft;},"草稿已保存在本机");
+  closeDialog(true);
+ },
+ trashPhoto:async id=>{if(confirm("把这张照片移到回收站？")){await saySave(s=>{s.photos.find(p=>p.id===id).deleted=Date.now();},"已移入回收站");closeDialog(true);}},
+ restorePhoto:async id=>{const p=state.photos.find(x=>x.id===id);if(!usesActivePhotos(state,p.course))throw Error("免费相册额度已满。");await saySave(s=>{delete s.photos.find(x=>x.id===id).deleted;},"照片已恢复");closeDialog(true);},
+ purgePhoto:async id=>{if(confirm("永久删除这张照片及备注？此操作无法撤销。")){await saySave(s=>{s.photos=omit(s.photos,id);},"已永久删除",{removed:[id]});closeDialog(true);}},
+ toggleClock,
+ mode:value=>{if(state.focus){notify("请先结束当前计时。");return;}timerMode=value;render();},
+ preferences,focusLink:openFocusLink,
+ stopClock:async()=>{
+  if(!state.focus)return;
+  if(!focusModes.has(state.focus.mode)){await finalize(true,false);return;}
+  const up=openEnded(state.focus.mode);
+  modal("结束本次专注",'<p>已专注 '+fmt(up?elapsed(state.focus):state.focus.total-remaining(state.focus))+'。'+(up?"保存本次用时，或放弃记录。":"提前结束的时长可保留在个人统计。")+'</p><div class="actions">'+btn("保留时长","finishKeep","btn")+btn("放弃记录","finishDrop")+btn("继续计时","close","link")+'</div>');
+ },
+ finishKeep:async()=>{await finalize(!openEnded(state.focus?.mode));closeDialog(true);setPage("focus");},
+ finishDrop:async()=>{await finalize(true,false);closeDialog(true);setPage("focus");},
+ restNext:async()=>{
+  if(state.focus){notify("请先结束当前计时。");return;}
+  const finish=state.finish;
+  const mode=finish.nextMode??(finish.long?"long":"short");
+  prepareSound();
+  await update(next=>{next.focus=makeTimer(next,mode,{chain:finish.chain},finish.restMinutes);});
+ },
+ immersive:()=>{immersive=!immersive;render();},
+ stats:val=>{statsWindow=val;render();},
+ preset:async key=>{const [focus,short,long]=timerPresets[key];await saySave(s=>Object.assign(s.prefs,{focus,short,long}),"已应用计时预设");},
+ manual:manualFocus,
+ focusCSV,
+ ambient:toggleAmbient,
+ finishTask:async()=>{const {task,date:d}=state.finish;await saySave(s=>{const t=s.tasks.find(x=>x.id===task);t.doneDates=[...new Set([...t.doneDates,d])];s.finish.task="";},"任务已标记完成");},
+ diary:id=>diaryForm(id),diaryFrom:id=>diaryForm("",id),
+ deleteDiary:async id=>{if(confirm("删除这篇日记？")){await saySave(s=>{s.notes=omit(s.notes,id);},"日记已删除");closeDialog(true);}},
+ community:value=>{community=value;render();},
+ period:value=>{period=value;render();},
+ post:i=>{const p=posts[Number(i)];modal(p.title,'<p class="muted">'+p.board+' · '+p.who+' · 示例</p><p class="subhead">'+p.body+'</p>');},
+ cleanSamples:async()=>{if(confirm("清理示例排课和任务？导入的图片、自建资料和课程分类会保留。"))await saySave(s=>{const removed=new Set(s.classes.filter(c=>c.sample).map(c=>c.id));s.classes=s.classes.filter(c=>!c.sample);s.changes=s.changes.filter(c=>!removed.has(c.ruleId));s.tasks=s.tasks.filter(t=>!t.sample);s.samples=false;},"示例排课和任务已清理");},
+ backup,restore,buy,
+ unlock:async()=>{if(!state.unlocked)await saySave(s=>{s.unlocked=true;},"已模拟解锁，无扣费");buy();},
+ lockDemo:async()=>{await saySave(s=>{s.unlocked=false;},"已回到免费体验状态");buy();}
+};
+document.addEventListener("click",async event=>{
+ const button=event.target.closest("[data-act]");
+ if(!button)return;
+ const action=button.dataset.act,index=action.indexOf(":");
+ const key=index<0?action:action.slice(0,index),value=index<0?undefined:action.slice(index+1);
+ if(!actionHandlers[key])return;
+ if($("#edit")?.dataset.saving)return;
+ try{await actionHandlers[key](value);}
+ catch(error){
+  if($("#dialog").open&&$("#form-error"))$("#form-error").textContent=error.message||"操作失败";
+  else notify(error.message||"操作失败");
+ }
+});
+document.addEventListener("submit",event=>{
+ if(event.target.id!=="photo-filters")return;
+ event.preventDefault();
+ const f=new FormData(event.target);
+ query=str(f,"query");remark=str(f,"remark");fromDate=str(f,"from");toDate=str(f,"to");
+ if(fromDate&&toDate&&fromDate>toDate){notify("结束日期应晚于或等于起始日期。");return;}
+ render();
+});
+document.addEventListener("keydown",event=>{
+ if(event.target.matches("input,textarea,select")||!$("#dialog").open||!$("#image-viewport"))return;
+ const key=event.key==="ArrowLeft"?"上一张":event.key==="ArrowRight"?"下一张":"";
+ if(key){const button=$("#dialog").querySelector('[aria-label="'+key+'"]');if(button){event.preventDefault();button.click();}}
+});
+async function boot(){
+ state=starter();
+ try{
+  db=await openDb();
+  const saved=await requestResult(db.transaction("state").objectStore("state").get("app"));
+  if(saved)state=saved;
+  else await writeState(state);
+  storageReady=true;
+  const cutoff=Date.now()-30*dayMs;
+  const expired=state.photos.filter(p=>p.deleted&&p.deleted<=cutoff).map(p=>p.id);
+  if(expired.length)await update(next=>{next.photos=next.photos.filter(p=>!expired.includes(p.id));},{removed:expired,renderPage:false});
+ }catch(error){console.error(error);notify("无法访问本地资料。请用普通浏览器窗口打开。");}
+ render();
+ if(storageReady&&!state.onboarded)profileForm(true);
+ setInterval(()=>{if(page==="today"&&slidePlaying&&!document.hidden&&!$("#dialog").open&&!$(".slide")?.matches(":hover,:focus-within"))moveSlide();},5500);
+ tick();
+ setInterval(tick,300);
+ checkReminders(); setInterval(checkReminders,12000); document.addEventListener("visibilitychange",()=>{tick();checkReminders();});
+}
+boot();
+</script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
